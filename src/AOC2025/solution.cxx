@@ -25,3 +25,37 @@ auto solution(
   }
   return num_zeroes;
 }
+
+auto solutionV2(
+    const std::string &filename,
+    bool debug
+) -> int {
+  long long curr = 50;
+  long long ans = 0;
+
+  std::vector<std::string> lines = read_file(filename);
+  for (std::string command : lines) {
+    long long num = stoll(command.substr(1));
+    if (command[0] == 'L') {
+      int cost = (curr == 0 ? 100 : curr);
+      if (num >= cost) {
+        ans++;
+        num -= cost;
+        curr = ((-num % 100) + 100) % 100;
+        ans += num / 100;
+      } else {
+        curr = (curr - num + 100) % 100;
+      }
+    } else {
+      int next = (curr + num) % 100;
+      int rest = 100 - curr;
+      if (num >= rest) {
+        ans++;
+        num -= rest;
+        ans += num / 100;
+      }
+      curr = next;
+    }
+  }
+  return ans;
+}
