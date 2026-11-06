@@ -11,7 +11,9 @@ dependencies = [
 
 sources = [
   'src/main.cxx',
-  'src/filereader.cxx', 'src/AOC2025/solution.cxx'
+  'src/filereader.cxx', 
+  'src/AOC2025/day1/solution.cxx',
+  'src/AOC2025/day2/solution.cxx',
 ]
 
 exe = executable(
