@@ -1,8 +1,7 @@
 #define PROJECT_NAME "AdventOfCode"
-
-int main(
-    int argc,
-    char **argv
-) {
+#include "AOC2025/solution.h"
+#include <print>
+int main() {
+  std::println("{0}", solution("src/AOC2025/input.txt"));
   return 0;
 }
