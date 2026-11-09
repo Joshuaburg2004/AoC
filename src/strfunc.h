@@ -4,5 +4,7 @@
 
 auto split(
     std::string s,
-    const std::string &delimiter
+    const std::string& delimiter
 ) -> std::vector<std::string>;
+
+auto split_to_char_vec(const std::string& s) -> std::vector<char>;

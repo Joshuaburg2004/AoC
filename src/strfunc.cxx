@@ -1,10 +1,11 @@
 #include <cstdlib>
 #include <string>
+#include <utility>
 #include <vector>
 
 auto split(
     std::string s,
-    const std::string &delimiter
+    const std::string& delimiter
 ) -> std::vector<std::string> {
   if (s.empty()) {
     return {};
@@ -27,4 +28,15 @@ auto split(
   tokens.push_back(s);
 
   return tokens;
+}
+
+auto split_to_char_vec(const std::string& s) -> std::vector<char> {
+  if (s.empty()) {
+    return {};
+  }
+  std::vector<char> output = {};
+  for (int i = 0; std::cmp_less(i, s.length()); i++) {
+    output.emplace_back(s[i]);
+  }
+  return output;
 }
