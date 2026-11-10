@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-auto parse_content(std::vector<std::string> content) {}
+auto parse_content(const std::vector<std::string> &content) {}
 
 auto solution(const std::string &filename) -> long {
   long result = 0;
