@@ -2,7 +2,6 @@
 
 #include "src/filereader.h"
 #include "src/strfunc.h"
-#include <print>
 #include <string>
 #include <utility>
 #include <vector>
@@ -28,11 +27,9 @@ auto max_vec(
   if (std::cmp_greater(to_pos, ints.size()) ||
       std::cmp_greater(from_pos, ints.size()) || from_pos > to_pos)
     return -1;
-  int max = 0;
   int max_pos = 0;
   for (int i = from_pos; i <= to_pos; i++) {
-    if (ints[i] > max) {
-      max = ints[i];
+    if (ints[i] > ints[max_pos]) {
       max_pos = i;
     }
   }
