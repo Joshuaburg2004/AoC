@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -15,6 +16,10 @@ auto split(
   std::string token;
   while ((pos = s.find(delimiter)) != std::string::npos) {
     token = s.substr(0, pos);
+    /* Leading whitespace */
+    token = token.erase(0, token.find_first_not_of(" \t\n\r\f\v"));
+    /* Trailing whitespace */
+    token = token.erase(token.find_last_not_of(" \t\n\r\f\v") + 1);
     /*
      * Push the token to the pack of the string.
      * This token is the value between the delimiter, after being stripped of
@@ -26,6 +31,18 @@ auto split(
   }
   /* Add the rest of the string to the vector. */
   tokens.push_back(s);
+
+  return tokens;
+}
+
+auto split_whitespace(const std::string& input) -> std::vector<std::string> {
+  std::istringstream stream(input);
+  std::vector<std::string> tokens;
+  std::string token;
+
+  while (stream >> token) {
+    tokens.push_back(token);
+  }
 
   return tokens;
 }
