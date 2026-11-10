@@ -63,11 +63,10 @@ auto solutionV2(const std::string &filename) -> long {
   long result = 0;
   auto content = read_file(filename);
   auto parsed_content = parse_content(content);
-  int removed = -1;
+  std::vector<std::pair<int, int>> to_remove = {{0, 0}};
   do {
-    std::vector<std::pair<int, int>> to_remove = {};
-    if (removed == 0) break;
-    removed = 0;
+    if (std::cmp_equal(to_remove.size(), 0)) break;
+    to_remove.clear();
     for (int i = 0; std::cmp_less(i, parsed_content.size()); i++) {
       const std::vector<char> &chars = parsed_content[i];
       for (int j = 0; std::cmp_less(j, chars.size()); j++) {
@@ -75,7 +74,6 @@ auto solutionV2(const std::string &filename) -> long {
           continue;
         if (check_around(parsed_content, i, j)) {
           result++;
-          removed++;
           to_remove.emplace_back(i, j);
         }
       }
