@@ -1,12 +1,13 @@
 #pragma once
 #include <string>
 #include <vector>
-
+using namespace std;
 auto split(
-    std::string s,
-    const std::string& delimiter
-) -> std::vector<std::string>;
+    string s,
+    const string& delimiter
+) -> vector<string>;
 
-auto split_whitespace(const std::string& input) -> std::vector<std::string>;
+auto strip(string& to_strip) -> void;
+auto split_whitespace(const string& input) -> vector<string>;
 
-auto split_to_char_vec(const std::string& s) -> std::vector<char>;
+auto split_to_char_vec(const string& s) -> vector<char>;

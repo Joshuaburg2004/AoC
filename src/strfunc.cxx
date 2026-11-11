@@ -1,3 +1,5 @@
+#include "strfunc.h"
+
 #include <cstdlib>
 #include <sstream>
 #include <string>
@@ -5,21 +7,18 @@
 #include <vector>
 
 auto split(
-    std::string s,
-    const std::string& delimiter
-) -> std::vector<std::string> {
+    string s,
+    const string& delimiter
+) -> vector<string> {
   if (s.empty()) {
     return {};
   }
-  std::vector<std::string> tokens;
+  vector<string> tokens;
   size_t pos = 0;
-  std::string token;
-  while ((pos = s.find(delimiter)) != std::string::npos) {
+  string token;
+  while ((pos = s.find(delimiter)) != string::npos) {
     token = s.substr(0, pos);
-    /* Leading whitespace */
-    token = token.erase(0, token.find_first_not_of(" \t\n\r\f\v"));
-    /* Trailing whitespace */
-    token = token.erase(token.find_last_not_of(" \t\n\r\f\v") + 1);
+    strip(token);
     /*
      * Push the token to the pack of the string.
      * This token is the value between the delimiter, after being stripped of
@@ -35,10 +34,17 @@ auto split(
   return tokens;
 }
 
-auto split_whitespace(const std::string& input) -> std::vector<std::string> {
-  std::istringstream stream(input);
-  std::vector<std::string> tokens;
-  std::string token;
+auto strip(string& to_strip) -> void {
+  /* Leading whitespace */
+  to_strip = to_strip.erase(0, to_strip.find_first_not_of(" \t\n\r\f\v"));
+  /* Trailing whitespace */
+  to_strip = to_strip.erase(to_strip.find_last_not_of(" \t\n\r\f\v") + 1);
+}
+
+auto split_whitespace(const string& input) -> vector<string> {
+  istringstream stream(input);
+  vector<string> tokens;
+  string token;
 
   while (stream >> token) {
     tokens.push_back(token);
@@ -47,12 +53,12 @@ auto split_whitespace(const std::string& input) -> std::vector<std::string> {
   return tokens;
 }
 
-auto split_to_char_vec(const std::string& s) -> std::vector<char> {
+auto split_to_char_vec(const string& s) -> vector<char> {
   if (s.empty()) {
     return {};
   }
-  std::vector<char> output = {};
-  for (int i = 0; std::cmp_less(i, s.length()); i++) {
+  vector<char> output = {};
+  for (int i = 0; cmp_less(i, s.length()); i++) {
     output.emplace_back(s[i]);
   }
   return output;
