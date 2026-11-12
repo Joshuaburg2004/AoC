@@ -1,4 +1,4 @@
-#include "solution.h"
+#include "src/solution.h"
 
 #include "src/filereader.h"
 #include "src/strfunc.h"
@@ -39,7 +39,7 @@ auto solution(const std::string &filename) -> long {
   return result;
 }
 
-auto solutionV2(const std::string &filename) -> long long {
+auto solutionV2(const std::string &filename) -> long {
   const auto ranges = format_input(read_file(filename).data());
   long long invalid_ids = 0;
 

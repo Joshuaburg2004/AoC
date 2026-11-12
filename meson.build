@@ -13,7 +13,7 @@ sources = [
   'src/main.cxx',
   'src/filereader.cxx',
   'src/strfunc.cxx',
-  'src/AOC2025/day7/solution.cxx',
+  'src/AOC2025/day8/solution.cxx',
 ]
 
 exe = executable(

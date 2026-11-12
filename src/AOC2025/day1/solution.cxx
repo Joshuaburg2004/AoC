@@ -1,4 +1,4 @@
-#include "solution.h"
+#include "src/solution.h"
 
 #include "src/filereader.h"
 #include <cmath>
