@@ -1,6 +1,9 @@
 #pragma once
-#include <string>
-using namespace std;
-auto solution(const std::string &filename) -> long;
 
-auto solutionV2(const std::string &filename) -> long;
+#include "src/filereader.h"
+#include <string>
+#include <vector>
+using namespace std;
+auto solution(const string &filename) -> long;
+
+auto solutionV2(const string &filename) -> long;
