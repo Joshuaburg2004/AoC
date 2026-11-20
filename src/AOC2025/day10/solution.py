@@ -1,10 +1,8 @@
 #!/usr/bin/env python3.15
 import ast
-import copy
 import os
 import re
 import sys
-import time
 
 from z3 import Int, Optimize, Or, Sum, sat
 
@@ -76,5 +74,41 @@ def part_1(filename: str) -> int | None:
     return score
 
 
+def solve_part2(joltage: list[int], buttons: list[list[int]]) -> int | None:
+    number_counters = len(joltage)
+    number_buttons = len(buttons)
+    presses = [Int(f"p{i}") for i in range(number_buttons)]
+    opt = Optimize()
+    for p in presses:
+        opt.add(p >= 0)
+    for counter_id in range(number_counters):
+        total = sum(
+            presses[button_id]
+            for button_id, button in enumerate(buttons)
+            if counter_id in button
+        )
+        opt.add(total == joltage[counter_id])
+    opt.minimize(Sum(presses))
+
+    if opt.check() == sat:
+        m = opt.model()
+        return sum(m[p].as_long() for p in presses)
+    return None
+
+
+def part_2(filename: str) -> int | None:
+    score = 0
+    lines = read_file(filename)
+    if lines is None:
+        return None
+    for line in lines:
+        _, buttons, joltage = line
+        presses = solve_part2(joltage, buttons)
+        if presses is None:
+            return None
+        score += presses
+    return score
+
+
 if __name__ == "__main__":
-    print(part_1("input.txt"))
+    print(part_2("input.txt"))
