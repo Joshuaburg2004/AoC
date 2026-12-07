@@ -2,7 +2,6 @@
 
 #include "src/filereader.h"
 #include <string>
-#include <vector>
 using namespace std;
 auto solution(const string &filename) -> long;
 

@@ -6,7 +6,8 @@
 #include <utility>
 #include <vector>
 
-auto split(string s, const string &delimiter) -> vector<string> {
+auto split(string s, const string &delimiter, bool keepEmpty)
+    -> vector<string> {
   if (s.empty()) {
     return {};
   }
@@ -20,8 +21,11 @@ auto split(string s, const string &delimiter) -> vector<string> {
      * Push the token to the pack of the string.
      * This token is the value between the delimiter, after being stripped of
      * outer spaces.
+     * If keepEmpty is true always add or if the token is not empty add it
+     * either way.
      */
-    tokens.push_back(token);
+    if (keepEmpty || !token.empty())
+      tokens.push_back(token);
     /* Remove the token + the delimiter, effectively, from the string */
     s.erase(0, pos + delimiter.length());
   }
