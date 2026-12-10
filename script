@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+create() {
+	mkdir "src/AOC$2/day$3"
+	touch "src/AOC$2/day$3/solution.py" "src/AOC$2/day$3/input.txt" && chmod +x "src/AOC$2/day$3/solution.py"
+}
+
+run() {
+	./src/AOC$2/day$3/solution.py
+}
+
+main() {
+	if [[ $1 == "run" ]]; then
+		run $@
+	elif [[ $1 == "create" ]]; then
+		create $@
+	fi
+}
+
+main $@
